@@ -3,7 +3,7 @@ import {
   createElement,
   useState,
   useEffect,
-  useRef,
+  useRef
 } from "react";
 import { TbnInputDecimalContainerProps } from "../typings/TbnInputDecimalProps";
 import Big from "big.js";
@@ -12,6 +12,7 @@ export function TbnInputDecimal({
   decimalAttribute,
   decimalPlaces,
   label,
+  onChangeAction
 }: TbnInputDecimalContainerProps): ReactElement {
   const [displayValue, setDisplayValue] = useState("");
   const [isFocused, setIsFocused] = useState(false);
@@ -61,7 +62,6 @@ export function TbnInputDecimal({
       const oldValue = displayValue;
       setDisplayValue(value);
 
-      // Restore cursor position
       const newCursor = calculateCursorPosition(oldValue, value, cursorPos);
       requestAnimationFrame(() => {
         if (inputRef.current) {
@@ -71,10 +71,18 @@ export function TbnInputDecimal({
 
       if (unformatted === "" || unformatted === ".") {
         decimalAttribute.setValue(undefined);
+        // Execute action on change
+        if (onChangeAction?.canExecute) {
+          onChangeAction.execute();
+        }
       } else {
         const numValue = parseFloat(unformatted);
         if (!isNaN(numValue)) {
           decimalAttribute.setValue(new Big(numValue));
+          // Execute action on change
+          if (onChangeAction?.canExecute) {
+            onChangeAction.execute();
+          }
         }
       }
     }
