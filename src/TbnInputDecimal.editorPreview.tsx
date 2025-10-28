@@ -1,9 +1,8 @@
 import { ReactElement, createElement } from "react";
-import { HelloWorldSample } from "./components/HelloWorldSample";
 import { TbnInputDecimalPreviewProps } from "../typings/TbnInputDecimalProps";
 
-export function preview({ sampleText }: TbnInputDecimalPreviewProps): ReactElement {
-    return <HelloWorldSample sampleText={sampleText} />;
+export function preview({  }: TbnInputDecimalPreviewProps): ReactElement {
+    return <div></div>;
 }
 
 export function getPreviewCss(): string {
