@@ -26,9 +26,10 @@
   },
   "devDependencies": {
     "@mendix/pluggable-widgets-tools": "^10.15.0",
-    "@types/big.js": "^6.0.2"
+    "@types/big.js": "^6.2.2"
   },
   "dependencies": {
+    "big.js": "^7.0.1",
     "classnames": "^2.2.6"
   },
   "resolutions": {
